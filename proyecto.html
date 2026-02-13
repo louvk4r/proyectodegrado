@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud y Bienestar en Jovenes y Adolescentes</title>
+  <meta name="description" content="Guia integral sobre salud fisica, mental, nutricional y social para jovenes y adolescentes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f7faf8;
+      --fg: #0f1f2b;
+      --card: #ffffff;
+      --primary: #1a9a7a;
+      --primary-light: rgba(26, 154, 122, 0.1);
+      --primary-light2: rgba(26, 154, 122, 0.2);
+      --primary-fg: #ffffff;
+      --secondary: #edf2ef;
+      --muted: #6b7f8a;
+      --border: #d8e0da;
+      --accent: #e69b22;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* ── Header ── */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 250, 248, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--fg); }
+    .logo svg { color: var(--primary); }
+    .logo span { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+
+    .nav-desktop { display: flex; align-items: center; gap: 2rem; }
+    .nav-desktop a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-desktop a:hover { color: var(--primary); }
+
+    .menu-btn {
+      display: none; background: none; border: none;
+      cursor: pointer; color: var(--fg); padding: 0.25rem;
+    }
+    .nav-mobile {
+      display: none; flex-direction: column; gap: 1rem;
+      padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-mobile a:hover { color: var(--primary); }
+
+    @media (max-width: 768px) {
+      .nav-desktop { display: none; }
+      .menu-btn { display: block; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0f3d34 0%, #145c4e 50%, #1a7a6a 100%);
+      padding: 7rem 1.5rem;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="60" cy="40" r="1.5" fill="rgba(255,255,255,0.03)"/><circle cx="80" cy="70" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="40" cy="80" r="1.2" fill="rgba(255,255,255,0.04)"/></svg>');
+    }
+    .hero-content {
+      position: relative; max-width: 900px; margin: 0 auto; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-badge {
+      display: inline-block; padding: 0.375rem 1rem;
+      border: 1px solid rgba(26,154,122,0.3); border-radius: 50px;
+      background: rgba(26,154,122,0.15);
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #a8e6cf; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+      color: var(--primary-fg); text-wrap: balance;
+    }
+    .hero p {
+      margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.7;
+      color: rgba(255,255,255,0.8); max-width: 640px; text-wrap: pretty;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2.5rem; padding: 0.875rem 2rem;
+      background: var(--primary); color: var(--primary-fg);
+      border: none; border-radius: 50px; font-size: 0.875rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(26,154,122,0.3);
+      transition: transform 0.2s;
+    }
+    .hero-btn:hover { transform: scale(1.05); }
+
+    @media (min-width: 768px) {
+      .hero { padding: 10rem 1.5rem; }
+    }
+
+    /* ── Section common ── */
+    .section { padding: 5rem 1.5rem; }
+    .section-alt { background: var(--secondary); }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      display: inline-block; font-size: 0.875rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--primary); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15; color: var(--fg); text-wrap: balance;
+    }
+    .section-desc {
+      max-width: 640px; margin: 1rem auto 0; color: var(--muted);
+      line-height: 1.6; text-wrap: pretty;
+    }
+
+    /* ── Topic Cards ── */
+    .topic { display: flex; flex-direction: column; gap: 2.5rem; align-items: center; }
+    .topic + .topic { margin-top: 5rem; }
+    .topic-img {
+      width: 100%; aspect-ratio: 4/3; border-radius: 1rem; overflow: hidden;
+      background: var(--secondary);
+    }
+    .topic-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .topic-img:hover img { transform: scale(1.05); }
+    .topic-body { width: 100%; }
+    .topic-icon {
+      width: 3rem; height: 3rem; border-radius: 0.75rem;
+      background: var(--primary-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .topic-icon svg { width: 1.5rem; height: 1.5rem; color: var(--primary); }
+    .topic h3 { font-size: 1.5rem; font-weight: 700; color: var(--fg); text-wrap: balance; }
+    .topic p { margin-top: 0.75rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+    .topic ul { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .topic li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; color: rgba(15,31,43,0.8); }
+    .topic-dot {
+      width: 0.5rem; height: 0.5rem; min-width: 0.5rem; border-radius: 50%;
+      background: var(--primary); margin-top: 0.4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .topic { flex-direction: row; gap: 4rem; }
+      .topic.reversed { flex-direction: row-reverse; }
+      .topic-img { width: 50%; flex-shrink: 0; }
+      .topic-body { width: 50%; }
+      .topic h3 { font-size: 1.875rem; }
+    }
+
+    /* ── Stats ── */
+    .stats-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 2rem; text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s;
+    }
+    .stat-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .stat-value { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+    .stat-label { margin-top: 1rem; font-size: 0.875rem; color: rgba(15,31,43,0.8); line-height: 1.5; }
+    .stat-source { margin-top: 1rem; font-size: 0.75rem; color: var(--muted); }
+
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* ── Tips ── */
+    .tips-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .tip-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+    }
+    .tip-card:hover { border-color: rgba(26,154,122,0.3); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .tip-icon {
+      width: 3rem; height: 3rem; border-radius: 0.75rem;
+      background: var(--primary-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; transition: background 0.2s;
+    }
+    .tip-card:hover .tip-icon { background: var(--primary-light2); }
+    .tip-icon svg { width: 1.5rem; height: 1.5rem; color: var(--primary); }
+    .tip-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--fg); }
+    .tip-card p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    @media (min-width: 640px) { .tips-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .tips-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ── Resources ── */
+    .resources-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .resource-card {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 2rem;
+      text-decoration: none; color: inherit;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+    }
+    .resource-card:hover { border-color: rgba(26,154,122,0.3); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .resource-card h3 {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 1.125rem; font-weight: 700; color: var(--fg);
+    }
+    .resource-card h3 svg { width: 1rem; height: 1rem; color: var(--muted); transition: color 0.2s; }
+    .resource-card:hover h3 svg { color: var(--primary); }
+    .resource-card p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); line-height: 1.6; flex: 1; }
+
+    @media (min-width: 768px) { .resources-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid var(--border); background: var(--bg);
+      padding: 3rem 1.5rem; text-align: center;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .footer p { max-width: 28rem; font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-line { width: 100%; max-width: 16rem; height: 1px; background: var(--border); }
+    .footer small { font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#inicio" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span>MediLife</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Navegacion principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#temas">Temas</a>
+        <a href="#datos">Datos</a>
+        <a href="#consejos">Consejos</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#recursos">Comentarios</a>
+      </nav>
+      <button class="menu-btn" onclick="document.getElementById('mobile-nav').classList.toggle('open')" aria-label="Abrir menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="nav-mobile" aria-label="Navegacion movil">
+      <a href="#inicio" onclick="this.parentElement.classList.remove('open')">Inicio</a>
+      <a href="#temas" onclick="this.parentElement.classList.remove('open')">Temas</a>
+      <a href="#datos" onclick="this.parentElement.classList.remove('open')">Datos</a>
+      <a href="#consejos" onclick="this.parentElement.classList.remove('open')">Consejos</a>
+      <a href="#recursos" onclick="this.parentElement.classList.remove('open')">Recursos</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Salud Integral</span>
+      <h1 class="serif">Salud y Bienestar en Jovenes y Adolescentes</h1>
+      <p>Una guia completa para entender y promover habitos saludables durante una de las etapas mas importantes de la vida. Cuerpo, mente y relaciones en equilibrio.</p>
+      <a href="#temas" class="hero-btn">
+        Explorar temas
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- TEMAS -->
+  <section id="temas" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Temas clave</span>
+        <h2 class="section-title serif">Pilares del bienestar juvenil</h2>
+        <p class="section-desc">Conoce las cinco areas fundamentales que definen la salud integral durante la juventud y la adolescencia.</p>
+      </div>
+
+      <!-- Tema 1: Salud Mental -->
+      <div class="topic">
+        <div class="topic-img">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Joven meditando en un entorno natural y tranquilo" />
+        </div>
+        <div class="topic-body">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+          </div>
+          <h3 class="serif">Salud Mental y Emocional</h3>
+          <p>La adolescencia es una etapa de grandes cambios emocionales. Aprender a gestionar el estres, la ansiedad y las emociones es fundamental para construir una base solida de bienestar que perdure toda la vida.</p>
+          <ul>
+            <li><span class="topic-dot"></span>Practica la respiracion profunda y la meditacion diariamente.</li>
+            <li><span class="topic-dot"></span>Habla con alguien de confianza cuando te sientas abrumado.</li>
+            <li><span class="topic-dot"></span>Limita el tiempo en redes sociales para proteger tu autoestima.</li>
+            <li><span class="topic-dot"></span>Busca ayuda profesional sin miedo ni estigma.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tema 2: Nutricion -->
+      <div class="topic reversed">
+        <div class="topic-img">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80" alt="Variedad de alimentos saludables y coloridos sobre una mesa" />
+        </div>
+        <div class="topic-body">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+          </div>
+          <h3 class="serif">Alimentacion y Nutricion</h3>
+          <p>Una dieta equilibrada proporciona la energia y los nutrientes necesarios para el crecimiento, el rendimiento academico y la salud general. Comer bien no significa hacer dieta, sino nutrir tu cuerpo de forma consciente.</p>
+          <ul>
+            <li><span class="topic-dot"></span>Incluye frutas y verduras en cada comida principal.</li>
+            <li><span class="topic-dot"></span>Bebe al menos 2 litros de agua al dia.</li>
+            <li><span class="topic-dot"></span>Reduce el consumo de ultraprocesados y bebidas azucaradas.</li>
+            <li><span class="topic-dot"></span>No te saltes el desayuno: es clave para tu concentracion.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tema 3: Actividad Fisica -->
+      <div class="topic">
+        <div class="topic-img">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="Adolescentes practicando deportes al aire libre" />
+        </div>
+        <div class="topic-body">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </div>
+          <h3 class="serif">Actividad Fisica</h3>
+          <p>El ejercicio regular mejora la salud cardiovascular, fortalece los huesos y musculos, y libera endorfinas que mejoran el estado de animo. Lo ideal es encontrar una actividad que disfrutes para mantener la constancia.</p>
+          <ul>
+            <li><span class="topic-dot"></span>Realiza al menos 60 minutos de actividad fisica diaria.</li>
+            <li><span class="topic-dot"></span>Combina ejercicios aerobicos con fortalecimiento muscular.</li>
+            <li><span class="topic-dot"></span>Encuentra un deporte o actividad que realmente disfrutes.</li>
+            <li><span class="topic-dot"></span>Reduce las horas sedentarias frente a pantallas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tema 4: Sueño -->
+      <div class="topic reversed">
+        <div class="topic-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Habitacion tranquila y acogedora preparada para el descanso" />
+        </div>
+        <div class="topic-body">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </div>
+          <h3 class="serif">Descanso y Sueño</h3>
+          <p>Dormir bien es esencial para la consolidacion de la memoria, la regulacion hormonal y la recuperacion fisica. Los adolescentes necesitan entre 8 y 10 horas de sueño de calidad cada noche.</p>
+          <ul>
+            <li><span class="topic-dot"></span>Establece un horario de sueño regular, incluso los fines de semana.</li>
+            <li><span class="topic-dot"></span>Evita pantallas al menos 1 hora antes de dormir.</li>
+            <li><span class="topic-dot"></span>Crea un ambiente oscuro, silencioso y fresco para dormir.</li>
+            <li><span class="topic-dot"></span>Evita la cafeina a partir de las 4 de la tarde.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tema 5: Bienestar Social -->
+      <div class="topic">
+        <div class="topic-img">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80" alt="Grupo de jovenes compartiendo y riendo juntos" />
+        </div>
+        <div class="topic-body">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="serif">Bienestar Social y Relaciones</h3>
+          <p>Las relaciones saludables son un pilar del bienestar. Aprender a comunicarte, establecer limites y rodearte de personas que te apoyen es clave para tu desarrollo personal y emocional.</p>
+          <ul>
+            <li><span class="topic-dot"></span>Cultiva amistades basadas en el respeto y la confianza mutua.</li>
+            <li><span class="topic-dot"></span>Aprende a decir no y a establecer limites saludables.</li>
+            <li><span class="topic-dot"></span>Participa en actividades comunitarias o de voluntariado.</li>
+            <li><span class="topic-dot"></span>Comunica tus sentimientos de forma abierta y honesta.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADISTICAS -->
+  <section id="datos" class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Datos importantes</span>
+        <h2 class="section-title serif">La realidad en cifras</h2>
+        <p class="section-desc">Estos datos reflejan la urgencia de priorizar la salud y el bienestar de los jovenes a nivel global.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value serif">1 de 7</div>
+          <p class="stat-label">adolescentes en el mundo padece un trastorno mental</p>
+          <span class="stat-source">OMS, 2024</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value serif">81%</div>
+          <p class="stat-label">de los adolescentes no realiza suficiente actividad fisica</p>
+          <span class="stat-source">OMS, 2024</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value serif">8-10 h</div>
+          <p class="stat-label">de sueno recomendadas por noche para adolescentes</p>
+          <span class="stat-source">NSF, 2024</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value serif">50%</div>
+          <p class="stat-label">de los trastornos mentales comienzan antes de los 14 anos</p>
+          <span class="stat-source">OMS, 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSEJOS -->
+  <section id="consejos" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Consejos practicos</span>
+        <h2 class="section-title serif">Habitos que transforman tu vida</h2>
+        <p class="section-desc">Pequenos cambios diarios que generan un gran impacto en tu bienestar fisico, mental y emocional.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+          </div>
+          <h3>Hidratacion constante</h3>
+          <p>Lleva siempre una botella de agua contigo. Tu cerebro funciona mejor cuando estas bien hidratado.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+          </div>
+          <h3>Expresa tus emociones</h3>
+          <p>No guardes lo que sientes. Hablar, escribir o dibujar son formas validas de expresarte.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <h3>Lee y aprende</h3>
+          <p>La lectura reduce el estres, mejora la concentracion y amplia tu perspectiva del mundo.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3>Desconexion digital</h3>
+          <p>Dedica tiempo sin pantallas cada dia. Tu mente necesita descansar de la estimulacion constante.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+          </div>
+          <h3>Conecta con la naturaleza</h3>
+          <p>Pasar tiempo al aire libre mejora el animo, reduce la ansiedad y fortalece el sistema inmunologico.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>
+          </div>
+          <h3>Pide ayuda sin miedo</h3>
+          <p>Buscar apoyo profesional no es debilidad. Es un acto de valentia y autocuidado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos" class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Recursos</span>
+        <h2 class="section-title serif">Donde encontrar ayuda</h2>
+        <p class="section-desc">Organizaciones confiables y lineas de apoyo para jovenes que necesitan orientacion o ayuda profesional.</p>
+      </div>
+      <div class="resources-grid">
+        <a href="https://www.who.int/es/health-topics/adolescent-health" target="_blank" rel="noopener noreferrer" class="resource-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <h3>
+            OMS - Salud del Adolescente
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </h3>
+          <p>Informacion oficial de la Organizacion Mundial de la Salud sobre salud y desarrollo adolescente.</p>
+        </a>
+        <a href="#" class="resource-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h3>
+            Linea de Atencion en Crisis
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </h3>
+          <p>Si tu o alguien que conoces necesita ayuda urgente, no dudes en llamar a una linea de apoyo emocional.</p>
+        </a>
+        <a href="https://www.unicef.org/es/salud-mental" target="_blank" rel="noopener noreferrer" class="resource-card">
+          <div class="tip-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <h3>
+            UNICEF - Bienestar Juvenil
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </h3>
+          <p>Recursos y guias de UNICEF sobre salud mental, nutricion y derechos de los adolescentes.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMENTARIOS -->
+  <section id="comentarios" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Comentarios</span>
+        <h2 class="section-title serif">Comparte tu opinion</h2>
+        <p class="section-desc">Tu experiencia y reflexiones pueden ayudar a otros jovenes. Escribe un comentario y participa en la conversacion.</p>
+      </div>
+
+      <div style="max-width: 700px; margin: 0 auto;">
+        <form id="comentario-form" style="display:flex; flex-direction:column; gap:1rem;">
+          <input 
+            type="text" 
+            id="nombre" 
+            placeholder="Tu nombre" 
+            required 
+            style="padding:0.75rem 1rem; border-radius:0.75rem; border:1px solid var(--border); font-family:inherit;"
+          />
+          <textarea 
+            id="mensaje" 
+            placeholder="Escribe tu comentario aqui..." 
+            rows="4" 
+            required 
+            style="padding:0.75rem 1rem; border-radius:0.75rem; border:1px solid var(--border); font-family:inherit; resize:none;"
+          ></textarea>
+          <button 
+            type="submit" 
+            class="hero-btn" 
+            style="align-self:flex-start;"
+          >
+            Publicar comentario
+          </button>
+        </form>
+
+        <div id="lista-comentarios" style="margin-top:2rem; display:flex; flex-direction:column; gap:1.5rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("comentario-form");
+    const lista = document.getElementById("lista-comentarios");
+
+    function cargarComentarios() {
+      const comentarios = JSON.parse(localStorage.getItem("comentarios")) || [];
+      lista.innerHTML = "";
+      comentarios.forEach(c => agregarComentarioDOM(c.nombre, c.mensaje));
+    }
+
+    function agregarComentarioDOM(nombre, mensaje) {
+      const div = document.createElement("div");
+      div.style.padding = "1.25rem";
+      div.style.border = "1px solid var(--border)";
+      div.style.borderRadius = "1rem";
+      div.style.background = "var(--card)";
+      div.innerHTML = `
+        <strong style="color:var(--primary);">${nombre}</strong>
+        <p style="margin-top:0.5rem; color:var(--muted);">${mensaje}</p>
+      `;
+      lista.appendChild(div);
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      if (!nombre || !mensaje) return;
+
+      const comentarios = JSON.parse(localStorage.getItem("comentarios")) || [];
+      comentarios.push({ nombre, mensaje });
+      localStorage.setItem("comentarios", JSON.stringify(comentarios));
+
+      agregarComentarioDOM(nombre, mensaje);
+      form.reset();
+    });
+
+    cargarComentarios();
+  </script>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#inicio" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span>VidaSana</span>
+      </a>
+      <p>Promoviendo la salud y el bienestar integral de jovenes y adolescentes. La informacion presentada es de caracter educativo y no sustituye la consulta con un profesional de la salud.</p>
+      <div class="footer-links">
+        <a href="#temas">Temas</a>
+        <a href="#datos">Datos</a>
+        <a href="#consejos">Consejos</a>
+        <a href="#recursos">Recursos</a>
+      </div>
+      <div class="footer-line"></div>
+      <small>2026 VidaSana. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+
+</body>
+</html>
